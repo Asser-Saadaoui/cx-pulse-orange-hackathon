@@ -28,7 +28,7 @@ It covers the four views asked for by T4, from a sales team's point of view. It 
 
 | | Feature | Example |
 |---|---|---|
-| **F1** | Map: gouvernorat → délégation → site → customers | Kasserine is dark red: 14.4 % of customers at risk vs 2.2 % nationally |
+| **F1** | Map: gouvernorat → délégation → site → customers | Kasserine is dark red: 25.1 % of customers at risk vs 5.0 % nationally |
 | **F2** | 5 map layers | churn risk (T1), contact typologies (T2), QoE (T3), incidents, busy-hour degradation |
 | **F3** | Customer view | `MSI_…`: churn 15 % (top 1 %), next contact `RET634 · Lenteur`, QoE 8/100 pulled down by latency and stalls |
 | **F4** | Actions with their rule | who to call first, which sites to fix first, which segment to target |
@@ -43,6 +43,13 @@ It covers the four views asked for by T4, from a sales team's point of view. It 
 | **F14** | Complaints and activation (M5, objective 1) | per 1 000 customers by family, multi-complainants and unresolved; new customers with abnormal starts and their reason |
 | **F16** | Filters on every table (ReUI) | column → values in one step: « Segment est l'un de Fragile » → 242 of 500 rows; numbers by condition or range, counts per value |
 | **F15** | Compare, actions | two zones or two months side by side; "Créer une action" with status follow-up |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/actions.png" alt="Ranked list of customers to call first, with the rule used"><br><sub><b>Actions</b>: who to call first, with the rule shown</sub></td>
+<td width="50%"><img src="docs/assets/network.png" alt="Degraded sites per region and the repair plan"><br><sub><b>Réseau</b>: degraded zones and which sites to repair first</sub></td>
+</tr>
+</table>
 
 ## How it works
 <p align="center"><img src="docs/assets/map-kasserine.png" alt="Kasserine: délégations and sites coloured by churn risk, side sheet with the numbers" width="760"></p>

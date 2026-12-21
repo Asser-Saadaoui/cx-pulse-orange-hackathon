@@ -33,6 +33,23 @@ flowchart LR
     T3 --> T4
 ```
 
+## The web app
+
+<p align="center"><img src="t4_webapp/docs/assets/map-national.png" alt="Map of Tunisia coloured by churn risk, with the governorates ranked beside it" width="860"></p>
+
+<table>
+<tr>
+<td width="50%"><img src="t4_webapp/docs/assets/map-kasserine.png" alt="Kasserine in 3D with its sites, and a panel explaining its churn risk"><br><sub><b>Map</b>: why a governorate is at risk, down to each site</sub></td>
+<td width="50%"><img src="t4_webapp/docs/assets/customer.png" alt="Customer page with sales advice, churn risk, likely contact reason and experience score"><br><sub><b>Customer</b>: T1, T2 and T3 together, with what to say and what not to sell</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="t4_webapp/docs/assets/actions.png" alt="Ranked list of customers to call first, with the rule used"><br><sub><b>Actions</b>: who to call first, with the rule shown</sub></td>
+<td width="50%"><img src="t4_webapp/docs/assets/network.png" alt="Degraded sites per region and the repair plan"><br><sub><b>Network</b>: degraded zones and which sites to repair first</sub></td>
+</tr>
+</table>
+
+All screenshots use **simulated data**. More in the [T4 README](t4_webapp/README.md).
+
 ## What made the difference
 
 **T1 · Churn**
