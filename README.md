@@ -1,0 +1,80 @@
+# CX Pulse
+
+**Who will leave, why customers call, and how good their experience really is.**
+
+Team hassanitou's machine learning work for the **Orange AI Hackathon 2026** (Orange Digital Center Tunisia), a 24-hour challenge on pseudonymised telecom data.
+
+| Task | Question | Metric | Our score (public) | Approach |
+|:--|:--|:--|--:|:--|
+| [T1 · Churn](t1_churn/) | Which customers leave in October? | PR-AUC | **0.5630** | LightGBM + CatBoost vote, one model per product |
+| [T2 · Contact reason](t2_typology/) | Which of 112 codes explains this contact, with no text? | Weighted F1 | **0.4085** | LightGBM + XGBoost ensemble, with a specialist for technical codes |
+| [T3 · Experience score](t3_qoe/) | How good is each customer's experience, from 0 to 100? | Pearson | **0.6044** | Four-pillar scorecard, no trained model, every point explainable |
+
+Scores are from the public leaderboard (30 % of the test set for T1 and T2). Each folder has its own README with the full method, the versions tried and what did not work.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    A[Customer records<br/>offer, usage, status] --> T1[T1 Churn risk]
+    A --> T2[T2 Contact reason]
+    A --> T3[T3 Experience score]
+    B[Contact history] --> T1
+    B --> T2
+    B --> T3
+    C[Network sessions<br/>voice and data] --> T3
+    D[Site incidents] --> T1
+```
+
+## What made the difference
+
+**T1 · Churn**
+- Only customers at risk can churn. Scoring the others 0 covers every known churner and removes a third of the test set.
+- Eight months of history become about 800,000 examples of the same question: "does this customer leave next month?"
+- Versions were chosen on cross-validation and checked on a second split that was never used to choose.
+
+**T2 · Contact reason**
+- Folds are grouped by customer, so the model cannot recognise people.
+- Class weights are fitted on four folds and scored on the fifth. This score stayed close to the public one.
+- An adversarial check (train vs test) caught features that looked good and would have failed on the test set.
+
+**T3 · Experience score**
+- The score adds up four pillars: engagement (55 %), value and stability (23 %), usage continuity (15 %), network (7 %).
+- Weights come from measured correlations, so any score can be recalculated by hand.
+- Indicators were measured one at a time on the public leaderboard, so expect some change on private data. The [T3 README](t3_qoe/README.md#8-limits) explains the limits.
+
+## Repository
+
+```text
+.
+├── t1_churn/          final pipeline, plus experiments/, studies/ and history/
+├── t2_typology/       final pipeline (01 to 04), plus experiments/
+├── t3_qoe/            final pipeline (run_F4.sh), plus archive/
+├── requirements.txt
+└── README.md
+```
+
+## Run it
+
+You need Python 3.12 and access to the hackathon data, which is **not** included.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Replace `YOUR-BUCKET` in the scripts with the S3 bucket that holds the data, then follow the "Reproduce" section of each task:
+
+| Task | Start with | Machine we used |
+|:--|:--|:--|
+| T1 | [`t1_churn/README.md`](t1_churn/README.md#8-reproduce-v8) | 8 vCPU, 64 GB |
+| T2 | `t2_typology/run_all.sh` (about 6 h) | 8 vCPU, 32 GB |
+| T3 | `t3_qoe/run_F4.sh` | 8 vCPU, 64 GB |
+
+## Data and confidentiality
+
+The data belongs to Orange and was provided for the hackathon only. This repository holds **code and aggregate results**: no customer rows, no submissions, no trained models. Notebook outputs were removed.
+
+## Built with
+
+Python · pandas · DuckDB · scikit-learn · LightGBM · XGBoost · CatBoost · Optuna · AWS (EC2, S3)

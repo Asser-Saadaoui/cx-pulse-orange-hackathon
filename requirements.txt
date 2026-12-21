@@ -1,0 +1,16 @@
+# Python 3.12
+numpy==2.2.6
+pandas==2.2.3
+scikit-learn==1.7.0
+imbalanced-learn==0.14.2
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+optuna==5.1.0
+duckdb==1.4.1
+boto3
+s3fs
+pyarrow
+matplotlib
+jupyter
+nbconvert

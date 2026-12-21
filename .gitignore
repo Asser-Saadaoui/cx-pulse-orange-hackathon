@@ -1,0 +1,21 @@
+# Hackathon data and everything derived from it stay out of this repository
+data/
+out/
+models/
+*.csv
+*.csv.gz
+*.parquet
+*.pkl
+*.npy
+*.db
+*.log
+*.zip
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+catboost_info/
+# Secrets
+.env
+*.pem
