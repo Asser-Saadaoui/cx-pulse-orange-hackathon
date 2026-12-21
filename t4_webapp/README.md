@@ -172,6 +172,3 @@ cd web && npx tsc --noEmit && npm run lint && npm run build
 | Library | shadcn/ui (MIT), ReUI (MIT), assistant-ui (MIT) | https://ui.shadcn.com · https://reui.io · https://www.assistant-ui.com | UI components |
 | Library | Next.js, React, MapLibre GL (BSD-3), react-map-gl, TanStack Query/Table, Recharts | npm | web app |
 | Library | FastAPI, pandas, NumPy, PyArrow, boto3 | PyPI | API and Bedrock client |
-
-## Team
-**CX Pulse**: Houssein (web app and deployment) · _teammate_ (EDA, T3) · _teammate_ (T1, T2)
