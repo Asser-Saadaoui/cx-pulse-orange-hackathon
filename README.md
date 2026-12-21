@@ -10,6 +10,8 @@ Team hassanitou's machine learning work for the **Orange AI Hackathon 2026** (Or
 | [T2 · Contact reason](t2_typology/) | Which of 112 codes explains this contact, with no text? | Weighted F1 | **0.4085** | LightGBM + XGBoost ensemble, with a specialist for technical codes |
 | [T3 · Experience score](t3_qoe/) | How good is each customer's experience, from 0 to 100? | Pearson | **0.6044** | Four-pillar scorecard, no trained model, every point explainable |
 
+**3rd overall on the first-phase public leaderboard**, with 87.0 / 100: 3rd on T2 and 9th on T1. The overall ranking counts T1 and T2; T3 is judged by the jury.
+
 Scores are from the public leaderboard (30 % of the test set for T1 and T2). Each folder has its own README with the full method, the versions tried and what did not work.
 
 ## How it fits together
