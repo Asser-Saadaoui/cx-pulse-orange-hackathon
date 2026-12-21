@@ -1,0 +1,7 @@
+{
+  "name": "cx-pulse-demo",
+  "private": true,
+  "description": "Autopilot for the T4 demo video: drives a clean Chrome window through the app while Recordly records the screen.",
+  "scripts": { "demo": "node autopilot.cjs", "rehearse": "node autopilot.cjs --fast --headless" },
+  "devDependencies": { "puppeteer-core": "^24.0.0" }
+}

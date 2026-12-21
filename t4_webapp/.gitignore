@@ -1,0 +1,25 @@
+# data never leaves EC2 (NDA): outputs, exports, any CSV/Parquet except the public boundary attributes
+data/
+*.parquet
+*.feather
+*.pkl
+*.joblib
+*.csv
+*.csv.gz
+!geo/*.csv
+.env*
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+# node
+node_modules/
+.next/
+web/public/maplibre/
+
+# editors and build caches
+.idea/
+.vscode/
+*.tsbuildinfo
+demo/node_modules/
+demo/out/

@@ -1,0 +1,14 @@
+# Run `npm ci && npm run build` in ~/cx-pulse/web first.
+[Unit]
+Description=CX Pulse web (Next.js)
+After=cx-pulse-api.service
+
+[Service]
+WorkingDirectory=%h/cx-pulse/web
+Environment=NODE_ENV=production
+Environment=CX_API_URL=http://127.0.0.1:8000
+ExecStart=/usr/bin/env npx next start -H 127.0.0.1 -p 3000
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

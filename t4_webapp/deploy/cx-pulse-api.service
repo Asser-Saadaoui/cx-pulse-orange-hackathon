@@ -1,0 +1,15 @@
+# systemd user unit: cp deploy/*.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#                    systemctl --user enable --now cx-pulse-api cx-pulse-web ; loginctl enable-linger $USER
+[Unit]
+Description=CX Pulse API (FastAPI)
+
+[Service]
+WorkingDirectory=%h/cx-pulse
+Environment=CX_DATA_DIR=%h/cx-data
+Environment=CX_AGENT_MODE=bedrock
+Environment=AWS_REGION=eu-north-1
+ExecStart=%h/.venvs/odc-hackathon/bin/uvicorn main:app --app-dir api --host 127.0.0.1 --port 8000 --workers 2
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

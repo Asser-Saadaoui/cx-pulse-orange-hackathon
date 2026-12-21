@@ -10,6 +10,8 @@ Team hassanitou's machine learning work for the **Orange AI Hackathon 2026** (Or
 | [T2 · Contact reason](t2_typology/) | Which of 112 codes explains this contact, with no text? | Weighted F1 | **0.4085** | LightGBM + XGBoost ensemble, with a specialist for technical codes |
 | [T3 · Experience score](t3_qoe/) | How good is each customer's experience, from 0 to 100? | Pearson | **0.6044** | Four-pillar scorecard, no trained model, every point explainable |
 
+**[T4 · Web app](t4_webapp/)** puts these three results in front of Orange's sales teams: a map of Tunisia, a customer view, ranked actions and an agent on Amazon Bedrock. It is judged by the jury, so it has no leaderboard score.
+
 **3rd overall in the first phase, on the private leaderboard**, with 87.0 / 100: 3rd on T2 and 9th on T1. We were also 6th on the T3 leaderboard, which is ranked separately: the overall score counts only T1 and T2, and the jury judges T3.
 
 The scores in the table are from the public leaderboard (30 % of the test set for T1 and T2). Each folder has its own README with the full method, the versions tried and what did not work.
@@ -26,6 +28,9 @@ flowchart LR
     B --> T3
     C[Network sessions<br/>voice and data] --> T3
     D[Site incidents] --> T1
+    T1 --> T4[T4 Web app and agent]
+    T2 --> T4
+    T3 --> T4
 ```
 
 ## What made the difference
@@ -52,6 +57,7 @@ flowchart LR
 ├── t1_churn/          final pipeline, plus experiments/, studies/ and history/
 ├── t2_typology/       final pipeline (01 to 04), plus experiments/
 ├── t3_qoe/            final pipeline (run_F4.sh), plus archive/
+├── t4_webapp/         web app (Next.js), API and Bedrock agent (FastAPI), map boundaries
 ├── requirements.txt
 └── README.md
 ```
@@ -72,6 +78,8 @@ Replace `YOUR-BUCKET` in the scripts with the S3 bucket that holds the data, the
 | T1 | [`t1_churn/README.md`](t1_churn/README.md#8-reproduce-v8) | 8 vCPU, 64 GB |
 | T2 | `t2_typology/run_all.sh` (about 6 h) | 8 vCPU, 32 GB |
 | T3 | `t3_qoe/run_F4.sh` | 8 vCPU, 64 GB |
+
+T4 has its own dependencies (Python 3.12 and Node.js 22+) and runs on a laptop with simulated data: see [`t4_webapp/README.md`](t4_webapp/README.md#run-it).
 
 ## Data and confidentiality
 
